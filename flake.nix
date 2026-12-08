@@ -16,6 +16,8 @@
         pname = "chores-api"; version = "0.1.0";
         src = pkgs.lib.cleanSourceWith {src = ./backend; filter = path: type: baseNameOf path != "target";};
         cargoLock.lockFile = ./backend/Cargo.lock;
+        nativeBuildInputs = [pkgs.pkg-config];
+        buildInputs = [pkgs.aws-lc pkgs.sqlite];
       };
     in {inherit pkgs frontend backend;};
   in {
