@@ -365,7 +365,7 @@ mod tests {
             client_secret: "s".into(),
             redirect_url: "https://chores.example.org/auth/callback".into(),
             allowed_groups: groups.iter().map(|g| g.to_string()).collect(),
-            user_map: parse_user_map("Rasse:a, julle:JULIA@example.org").unwrap(),
+            user_map: parse_user_map("Sam:a, kim:KIM@example.org").unwrap(),
         }
     }
 
@@ -387,7 +387,7 @@ mod tests {
     fn claims() -> serde_json::Value {
         serde_json::json!({
             "iss": "https://id.example.org", "sub": "u1", "aud": "chores",
-            "exp": now() + 60, "nonce": "n1", "preferred_username": "rasse", "groups": ["family"],
+            "exp": now() + 60, "nonce": "n1", "preferred_username": "sam", "groups": ["family"],
         })
     }
 
@@ -401,7 +401,7 @@ mod tests {
             Identity {
                 issuer: "https://id.example.org".into(),
                 sub: "u1".into(),
-                username: Some("rasse".into())
+                username: Some("sam".into())
             }
         );
     }
@@ -466,10 +466,10 @@ mod tests {
     #[test]
     fn user_map_parsing() {
         let map = config(&[]).user_map;
-        assert_eq!(map["rasse"], "a");
-        assert_eq!(map["julle"], "julia@example.org");
+        assert_eq!(map["sam"], "a");
+        assert_eq!(map["kim"], "kim@example.org");
         assert!(parse_user_map("").unwrap().is_empty());
-        assert!(parse_user_map("rasse").is_err());
-        assert!(parse_user_map("rasse:").is_err());
+        assert!(parse_user_map("sam").is_err());
+        assert!(parse_user_map("sam:").is_err());
     }
 }

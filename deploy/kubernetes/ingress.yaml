@@ -8,7 +8,7 @@ spec:
       namespace: envoy-gateway-system
       sectionName: https
   hostnames:
-    - chores.fruitiex.org
+    - chores.example.com
   rules:
     - matches:
         - path:
