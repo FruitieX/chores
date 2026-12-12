@@ -39,7 +39,7 @@ jobs:
           nix develop --command node scripts/verify-container.mjs
       - name: Publish private image
         id: publish
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
