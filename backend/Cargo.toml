@@ -18,8 +18,8 @@ uuid = { version = "=1.29.3", features = ["v4"] }
 chrono = { version = "=0.4.46", features = ["serde"] }
 chrono-tz = "=0.10.4"
 tower-http = { version = "=0.7.1", features = ["fs", "set-header"] }
-tracing = "=0.1.44"
-tracing-subscriber = "=0.3.23"
+tracing = "=0.1.45"
+tracing-subscriber = "=0.3.24"
 ureq = { version = "=3.6.0", features = ["json"] }
 [dev-dependencies]
 tempfile = "=3.27.0"
